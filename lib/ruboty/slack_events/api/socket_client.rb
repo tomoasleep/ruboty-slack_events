@@ -24,7 +24,9 @@ module Ruboty
           raise res.error unless res.ok
 
           url = res.url
-          endpoint = Async::HTTP::Endpoint.parse(url)
+          # Slack may negotiate HTTP/2 via ALPN, but closes the stream on the WebSocket
+          # extended CONNECT request (RFC 8441). Pin HTTP/1.1 to use the classic Upgrade handshake.
+          endpoint = Async::HTTP::Endpoint.parse(url, protocol: Async::HTTP::Protocol::HTTP11)
 
           Async do
             Async::WebSocket::Client.connect(endpoint) do |connection|
