@@ -1,4 +1,7 @@
 ## Unreleased
+
+- Reconnect Socket Mode connection when `SLACK_AUTO_RECONNECT` is set. The option was documented but had no effect
+
 ## 0.3.3 - 2026-07-06
 
 - Fix NoMethodError in user_info_by_name when cache holds nil entry (https://github.com/tomoasleep/ruboty-slack_events/pull/6)
