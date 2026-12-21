@@ -10,7 +10,7 @@ module Ruboty
         extend Forwardable
 
         def instance
-          @instance ||= ::Logger.new($stderr, log_level)
+          @instance ||= ::Logger.new($stderr, level: log_level)
         end
 
         def log_level #: Integer
