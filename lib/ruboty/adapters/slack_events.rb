@@ -33,7 +33,7 @@ module Ruboty
 
       # @rbs message: robotMessage
       def say(message)
-        Ruboty::SlackEvents::Logger.debug("say") { message.to_json }
+        Ruboty::SlackEvents::Logger.debug("say") { message.except(:original).to_json }
 
         text =
           if message[:code]
